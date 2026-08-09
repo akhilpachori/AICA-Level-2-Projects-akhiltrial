@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOP Editor & Exporter</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="../lib/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Action Navigation Bar -->
+    <header class="top-nav no-print">
+      <div class="nav-brand">
+        <div class="logo">
+          <div class="logo-dot"></div>
+        </div>
+        <div class="title-group">
+          <h1>SOP Builder Workspace</h1>
+          <span class="sub-tag">Visual Workflow & PDF Studio</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="btnSave">
+          <span>💾 Save Progress</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnAddNote">
+          <span>➕ Add Section Note</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnExportJson">
+          <span>📥 Export JSON</span>
+        </button>
+
+        <button class="btn btn-secondary" id="btnPrint">
+          <span>🖨 Print View</span>
+        </button>
+
+        <button class="btn btn-primary btn-glow" id="btnExportPdf">
+          <span>📄 Save SOP as PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="main-container">
+      <!-- Printable / Exportable Document Sheet -->
+      <div class="sop-document" id="sopDocument">
+        <!-- SOP Document Header Cover Section -->
+        <div class="sop-cover-card">
+          <div class="cover-badge">STANDARD OPERATING PROCEDURE</div>
+          
+          <div class="editable-title-wrap">
+            <input type="text" id="sopTitleInput" class="doc-title-input" placeholder="Enter SOP Document Title..." value="Standard Operating Procedure" />
+          </div>
+
+          <div class="editable-subtitle-wrap">
+            <input type="text" id="sopSubtitleInput" class="doc-subtitle-input" placeholder="Enter SOP Subtitle / Summary..." value="Automated Step-by-Step Workflow Guide" />
+          </div>
+
+          <!-- Metadata Box (Author, Date, Steps) -->
+          <div class="doc-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">DOCUMENT CREATOR</span>
+              <input type="text" id="authorNameInput" class="doc-meta-input" placeholder="e.g. Document created by: John Doe" value="Document created by: SOP Creator" />
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">CREATED DATE</span>
+              <span class="meta-val" id="createdDateVal">July 22, 2026</span>
+            </div>
+
+            <div class="meta-item">
+              <span class="meta-label">TOTAL STEPS</span>
+              <span class="meta-val" id="totalStepsVal">0 Steps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State Alert (shown when 0 steps) -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">📷</div>
+          <h2>No Steps Recorded Yet</h2>
+          <p>Click "Start Recording" in the extension popup and click on any web page to automatically capture your steps with yellow click markers!</p>
+        </div>
+
+        <!-- Steps List Container -->
+        <div class="steps-list" id="stepsList">
+          <!-- Step cards rendered dynamically -->
+        </div>
+
+        <!-- SOP Document Footer -->
+        <footer class="sop-footer">
+          <div class="footer-line"></div>
+          <div class="footer-meta">
+            <span id="footerAuthor">Document created by: SOP Creator</span>
+            <span>Page <span class="page-num">1</span></span>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- High-Res Lightbox Modal for Screenshots -->
+  <div class="lightbox-modal hidden" id="lightboxModal">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose">&times;</button>
+      <img src="" id="lightboxImg" alt="Expanded Screenshot" />
+      <div class="lightbox-caption" id="lightboxCaption">Step Details</div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOP Builder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-card">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon">
+          <div class="inner-dot"></div>
+        </div>
+        <div class="brand-text">
+          <h1>SOP Maker</h1>
+          <span class="version-tag">PRO RECORD</span>
+        </div>
+      </div>
+      <div class="status-indicator" id="statusIndicator" title="System Ready">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span class="status-lbl" id="statusLbl">IDLE</span>
+      </div>
+    </header>
+
+    <!-- Recording Info Card (Shown when recording) -->
+    <div class="recording-card hidden" id="recordingCard">
+      <div class="metric-box">
+        <span class="metric-val" id="stepCount">0</span>
+        <span class="metric-lbl">Steps Captured</span>
+      </div>
+      <div class="divider"></div>
+      <div class="metric-box">
+        <span class="metric-val" id="timerText">00:00</span>
+        <span class="metric-lbl">Duration</span>
+      </div>
+    </div>
+
+    <!-- Metadata Form -->
+    <div class="form-group">
+      <label for="authorName">Document Creator Name</label>
+      <input type="text" id="authorName" placeholder="e.g. John Doe (Product Specialist)" />
+    </div>
+
+    <div class="form-group">
+      <label for="sopTitle">SOP Document Title</label>
+      <input type="text" id="sopTitle" placeholder="e.g. How to Submit User Request" />
+    </div>
+
+    <!-- Primary Action Buttons -->
+    <div class="action-buttons">
+      <button class="btn btn-primary" id="btnStart">
+        <span class="btn-icon">🔴</span>
+        <span class="btn-label">Start Recording</span>
+      </button>
+
+      <button class="btn btn-secondary hidden" id="btnPause">
+        <span class="btn-icon">⏸</span>
+        <span class="btn-label">Pause</span>
+      </button>
+
+      <button class="btn btn-danger hidden" id="btnStop">
+        <span class="btn-icon">⏹</span>
+        <span class="btn-label">Stop & View SOP</span>
+      </button>
+    </div>
+
+    <!-- Footer Links -->
+    <footer class="footer">
+      <button class="btn-link" id="btnDashboard">
+        <span>📂 Open SOP Dashboard</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
